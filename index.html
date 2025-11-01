@@ -1,0 +1,486 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;B2 First Writing Practice&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Load Tailwind CSS with Typography plugin --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com?plugins=typography"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Use Inter font --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://rsms.me/inter/inter.css"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Set base font */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom styles for the app */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.prompt-box {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f8f9fa;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left: 4px solid #4f46e5; /* Indigo-600 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Modal styles */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none; /* Hidden by default */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 50;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(0, 0, 0, 0.5); /* Dim background */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-content {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 90%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 90vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeIn 0.3s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Simple fade-in animation */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>transform: scale(0.95);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>transform: scale(1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Stat card styles */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f9fafb; /* gray-50 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #e5e7eb; /* gray-200 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Badge styles */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.badge {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.badge-icon {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.badge.locked {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filter: grayscale(80%);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.badge.unlocked {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #f59e0b; /* amber-500 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #fffbeb; /* amber-50 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Loading spinner */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.spinner {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #f3f3f3; /* Light grey */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top: 2px solid #4f46e5; /* Indigo */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: spin 1s linear infinite;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-right: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes spin {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: rotate(0deg); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: rotate(360deg); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 text-gray-900 antialiased"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto max-w-4xl p-4 md:p-8"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-3xl md:text-4xl font-bold text-indigo-700"&gt;B2 First Writing Practice&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg text-gray-600 mt-2"&gt;Prepare for the Cambridge B2 Writing Exam&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Main Content Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="main-content" class="bg-white p-6 md:p-8 rounded-lg shadow-lg"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Home Screen (Default View) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="home-screen"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Gamification Dashboard --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-semibold mb-4 text-center"&gt;My Progress&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-sm text-gray-500"&gt;Level&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="level-display" class="text-xl font-bold text-indigo-600"&gt;Level 1: Novice&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-sm text-gray-500"&gt;Total Tasks&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="essays-display" class="text-xl font-bold text-indigo-600"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-card col-span-2 md:col-span-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-sm text-gray-500"&gt;Practice Streak&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="streak-display" class="text-xl font-bold text-indigo-600"&gt;🔥 0 Days&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-semibold mb-4 text-center"&gt;Choose a Part to Practice&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Part 1 Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showTask('part1')" class="group p-6 bg-indigo-600 text-white rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 transform hover:-translate-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold"&gt;Part 1: Essay&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="mt-2 text-indigo-100"&gt;Practice the compulsory opinion essay.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Part 2 Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showTask('part2select-screen')" class="group p-6 bg-gray-700 text-white rounded-lg shadow-md hover:bg-gray-800 transition duration-300 transform hover:-translate-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold"&gt;Part 2: Choice Tasks&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="mt-2 text-gray-200"&gt;Practice Articles, Reviews, Reports, &amp; Emails.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mt-8 space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Assessment Criteria Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showModal('assessment-modal')" class="px-6 py-2 bg-white text-indigo-600 border border-indigo-600 rounded-full font-semibold hover:bg-indigo-50 transition duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Assessment Criteria</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Badges Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showBadgesModal()" class="px-6 py-2 bg-amber-500 text-white border border-amber-500 rounded-full font-semibold hover:bg-amber-600 transition duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>My Badges</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Part 2 Selection Screen --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="part2select-screen" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-semibold"&gt;Part 2: Choose Your Task&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showTask('home-screen')" class="text-sm text-indigo-600 hover:underline"&gt;&amp;larr; Back to Home&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="generatePrompt('article')" class="p-4 bg-teal-500 text-white rounded-lg shadow hover:bg-teal-600 transition"&gt;Article&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="generatePrompt('review')" class="p-4 bg-purple-500 text-white rounded-lg shadow hover:bg-purple-600 transition"&gt;Review&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="generatePrompt('report')" class="p-4 bg-orange-500 text-white rounded-lg shadow hover:bg-orange-600 transition"&gt;Report&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="generatePrompt('email')" class="p-4 bg-sky-500 text-white rounded-lg shadow hover:bg-sky-600 transition"&gt;Email / Letter&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Task Practice Screen (for Part 1 and Part 2 tasks) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="task-screen" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col sm:flex-row justify-between sm:items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-2 sm:mb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 id="task-title" class="text-2xl font-semibold"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="back-button" onclick="showTask('home-screen')" class="text-sm text-indigo-600 hover:underline"&gt;&amp;larr; Back&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Timer Display --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="timer-display" class="hidden text-2xl font-bold text-red-600 bg-red-100 px-4 py-2 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>40:00</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Prompt Box --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="prompt-container" class="prompt-box p-4 rounded-lg mb-6 text-gray-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Prompt will be inserted here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Helper Buttons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-wrap gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="new-prompt-btn" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>New Prompt</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="structure-guide-btn" class="px-4 py-2 bg-gray-200 text-gray-800 text-sm font-medium rounded-lg hover:bg-gray-300 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Structure Guide</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="language-guide-btn" class="px-4 py-2 bg-gray-200 text-gray-800 text-sm font-medium rounded-lg hover:bg-gray-300 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Useful Language</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Gemini Idea Button (hidden by default) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="gemini-idea-btn" class="hidden px-4 py-2 bg-sky-500 text-white text-sm font-medium rounded-lg hover:bg-sky-600 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>✨ Suggest 3rd Idea</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Timed Challenge Checkbox --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="checkbox" id="timer-checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="timer-checkbox" class="ml-2 block text-sm text-gray-900"&gt;Add 40-Minute Timer&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Writing Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="writing-area" class="w-full h-80 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Start writing here... Write at least 140 words and then click 'Log My Practice' to get credit!"&gt;&lt;/textarea&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col sm:flex-row justify-between items-center mt-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Word Count --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-gray-600 w-full sm:w-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Word Count: &lt;span id="word-count" class="font-bold"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Action Buttons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex w-full sm:w-auto gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Gemini Feedback Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="gemini-feedback-btn" class="w-1/2 sm:w-auto px-6 py-2 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition duration-300 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>✨ Get AI Feedback</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Log Practice Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="log-practice-btn" onclick="handleLogPractice()" class="w-1/2 sm:w-auto px-6 py-2 bg-green-600 text-white font-semibold rounded-lg shadow hover:bg-green-700 transition duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Log My Practice</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt; &lt;!-- End main-content --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt; &lt;!-- End container --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Modals --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Assessment Criteria Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="assessment-modal" class="modal" onclick="closeModal('assessment-modal')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-content" onclick="event.stopPropagation()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-xl font-semibold"&gt;Assessment Criteria &amp; Key Tips&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal('assessment-modal')" class="text-2xl text-gray-500 hover:text-gray-800"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="mb-4"&gt;Your writing is marked on four key criteria (each worth equal marks):&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ul class="list-disc list-inside space-y-2 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;strong&gt;Content:&lt;/strong&gt; Did you answer all parts of the question? Did you include all the required information?&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;strong&gt;Communicative Achievement:&lt;/strong&gt; Is the style (formal/informal) correct for the task? Is it easy for the reader to understand your ideas?&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;strong&gt;Organisation:&lt;/strong&gt; Is the text well-structured? Did you use paragraphs and linking words (e.g., *however, moreover, firstly*) correctly?&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;strong&gt;Language:&lt;/strong&gt; Did you use a good range of B2 vocabulary and grammar? How accurate is it?&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h4 class="text-lg font-semibold mb-2"&gt;Top Tips:&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ul class="list-disc list-inside space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;You have &lt;strong&gt;80 minutes&lt;/strong&gt; for both parts (about 40 minutes per task).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;You must write &lt;strong&gt;140-190 words&lt;/strong&gt; for each task.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;strong&gt;Always make a plan!&lt;/strong&gt; Spend 5-10 minutes planning your paragraphs and ideas.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;&lt;strong&gt;Check your work!&lt;/strong&gt; Leave 5 minutes to check for grammar, spelling, and punctuation errors.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Structure Guide Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="structure-modal" class="modal" onclick="closeModal('structure-modal')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-content" onclick="event.stopPropagation()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 id="structure-modal-title" class="text-xl font-semibold"&gt;Structure Guide&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal('structure-modal')" class="text-2xl text-gray-500 hover:text-gray-800"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="structure-modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Content will be injected by JavaScript --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Language Guide Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="language-modal" class="modal" onclick="closeModal('language-modal')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-content" onclick="event.stopPropagation()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 id="language-modal-title" class="text-xl font-semibold"&gt;Useful Language&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal('language-modal')" class="text-2xl text-gray-500 hover:text-gray-800"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="language-modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Content will be injected by JavaScript --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Badges Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="badges-modal" class="modal" onclick="closeModal('badges-modal')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-content" onclick="event.stopPropagation()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 id="badges-modal-title" class="text-xl font-semibold"&gt;My Badges&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal('badges-modal')" class="text-2xl text-gray-500 hover:text-gray-800"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="badges-modal-content" class="grid grid-cols-2 sm:grid-cols-3 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Badges will be injected by JavaScript --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Generic Message Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="message-modal" class="modal" onclick="closeModal('message-modal')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-content" onclick="event.stopPropagation()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 id="message-modal-title" class="text-xl font-semibold"&gt;Notification&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal('message-modal')" class="text-2xl text-gray-500 hover:text-gray-800"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="message-modal-content"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeModal('message-modal')" class="mt-6 w-full px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>OK</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- AI Feedback Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="feedback-modal" class="modal" onclick="closeModal('feedback-modal')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-content" onclick="event.stopPropagation()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 id="feedback-modal-title" class="text-xl font-semibold text-purple-700"&gt;✨ AI Feedback&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal('feedback-modal')" class="text-2xl text-gray-500 hover:text-gray-800"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- `prose` class from Tailwind Typography will style the LLM's Markdown output --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="feedback-modal-content" class="prose max-w-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Feedback will be injected here. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeModal('feedback-modal')" class="mt-6 w-full px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Close</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- JavaScript Logic --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const screens = ['home-screen', 'part2select-screen', 'task-screen'];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentTaskType = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentPromptData = {}; // Store data for Part 1 idea generation</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentWordCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Gemini API Key ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>//</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// *** IMPORTANT ***</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// To make this work on GitHub, you must get your own Gemini API key</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// from Google AI Studio and paste it here, replacing the placeholder text.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>//</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const apiKey = "AIzaSyA9No-fiqQKh_Z1Q1HOXuR0IcLmRgW_OI0";<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- DOM Elements ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const writingArea = document.getElementById('writing-area');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const wordCountEl = document.getElementById('word-count');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const taskTitleEl = document.getElementById('task-title');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const promptContainerEl = document.getElementById('prompt-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const backButtonEl = document.getElementById('back-button');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newPromptBtn = document.getElementById('new-prompt-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const structureGuideBtn = document.getElementById('structure-guide-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const languageGuideBtn = document.getElementById('language-guide-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const geminiIdeaBtn = document.getElementById('gemini-idea-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const geminiFeedbackBtn = document.getElementById('gemini-feedback-btn');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const structureModalTitle = document.getElementById('structure-modal-title');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const structureModalContent = document.getElementById('structure-modal-content');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const languageModalTitle = document.getElementById('language-modal-title');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const languageModalContent = document.getElementById('language-modal-content');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const levelDisplay = document.getElementById('level-display');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const essaysDisplay = document.getElementById('essays-display');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const streakDisplay = document.getElementById('streak-display');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timerCheckbox = document.getElementById('timer-checkbox');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timerDisplay = document.getElementById('timer-display');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const badgesModalContent = document.getElementById('badges-modal-content');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageModalTitle = document.getElementById('message-modal-title');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageModalContent = document.getElementById('message-modal-content');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const feedbackModalContent = document.getElementById('feedback-modal-content');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Gamification State ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let userStats = {};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timerInterval = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const levels = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "Novice", tasks: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "Apprentice", tasks: 3 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "Scribe", tasks: 7 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "Author", tasks: 15 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "Master", tasks: 30 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const allBadges = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>firstTask: { name: "First Step", icon: "✍️", desc: "Complete your first writing task." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>streak3: { name: "On Fire!", icon: "🔥", desc: "Maintain a 3-day practice streak." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>streak7: { name: "Dedicated", icon: "🌟", desc: "Maintain a 7-day practice streak." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>task5: { name: "Getting Serious", icon: "📚", desc: "Complete 5 tasks." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>task10: { name: "Prolific Writer", icon: "🖋️", desc: "Complete 10 tasks." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>versatile: { name: "Versatile", icon: "🎨", desc: "Try every Part 2 task type (Article, Review, Report, Email)." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>part1Specialist: { name: "Essayist", icon: "🧐", desc: "Complete 5 Part 1 Essays." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timedChallenge: { name: "Beat the Clock", icon: "⏱️", desc: "Complete a timed challenge." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>wordPerfect: { name: "Word Perfect", icon: "🎯", desc: "Log a task with 140-190 words." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>aiFeedback: { name: "AI Assisted", icon: "🤖", desc: "Use the AI Feedback feature." },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Prompt Data (Same as before) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const prompts = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>part1: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>topic: "education",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "All students should be required to learn a foreign language in school. Do you agree?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea1: "communication",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea2: "job opportunities",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>topic: "the environment",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "Is it more important to protect natural landscapes or to build new houses for a growing population?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea1: "wildlife",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea2: "the economy",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>topic: "technology",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "Do people spend too much time on their mobile phones?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea1: "social life",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea2: "access to information",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>topic: "work and life",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "Is it better to earn a lot of money or to enjoy your job?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea1: "personal happiness",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea2: "lifestyle",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>topic: "health and fitness",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "Should governments spend more money on sports facilities or on libraries?",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea1: "public health",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idea2: "education",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>article: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Your college magazine is looking for articles about festivals in your country. Write an article describing a festival you have attended and explaining why it is popular.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"You see this announcement in an English-language magazine: 'We're looking for articles about the most useful thing you've ever learned. Write us an article explaining what you learned, how you learned it, and why it is so useful.'",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Write an article for a travel website about a place you have visited recently. Describe the place and explain why you would (or would not) recommend it to other travellers.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"A technology website has asked for articles about how technology has changed the way we study. Write an article explaining the changes and giving your opinion on them."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>review: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"You see this notice on a film review website: 'We want reviews of films that are based on books. Write a review of a film based on a book, explaining its good and bad points and saying whether you think it was better than the book.'",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"A local entertainment guide has asked for reviews of a new restaurant or café in your area. Write a review describing the food, service, and atmosphere, and say whether you would recommend it.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Your college website is looking for reviews of useful apps for students. Write a review of an app you use, explaining what it does and why other students might find it useful.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"You see this in a music magazine: 'Write a review of a concert or music festival you have been to recently. Tell us about the performance and the atmosphere.'"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>report: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Your English class recently went on a trip to a local</p>
+<p class="p2"><br></p>
+</body>
+</html>
